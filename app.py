@@ -569,4 +569,3 @@ st.caption(
 st.caption(
     "Data powered by Databricks SQL Warehouse and Apache Kafka."
 )
-```
