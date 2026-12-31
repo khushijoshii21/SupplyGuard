@@ -521,21 +521,55 @@ elif page == "Live Shipment Monitoring":
         map_df["lat"] = map_df["city_key"].map(lambda x: city_coords.get(x, (None,None))[0])
         map_df["lon"] = map_df["city_key"].map(lambda x: city_coords.get(x, (None,None))[1])
         map_df = map_df.dropna(subset=["lat","lon"])
+        
         section("Shipment location map")
+
         if not map_df.empty:
-            map_latest = map_df.drop_duplicates(subset=["shipment_id"])
-            fig = px.scatter_mapbox(
-                map_latest, lat="lat", lon="lon", color="status", hover_name="shipment_id",
-                hover_data={"po_id":True,"location":True,"status":True,"delay_reason":True,"lat":False,"lon":False},
-                zoom=3.4, height=390,
-                color_discrete_map={"DISPATCHED":"#377dff","IN_TRANSIT":"#16b8a6","DELAYED":"#e15c69","DELIVERED":"#8795a8"},
-            )
-            fig.update_layout(mapbox_style="carto-positron", margin=dict(l=0,r=0,t=8,b=0),
-                              paper_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h",y=1.02,x=0))
-            st.plotly_chart(fig, use_container_width=True)
-            st.caption("Map pins are displayed only for recognized city names in event locations. Other location values remain available in the event table.")
-        else:
-            st.info("No event locations matched the supported city list, so the map is hidden rather than showing guessed coordinates.")
+        map_latest = map_df.drop_duplicates(subset=["shipment_id"])
+
+        fig = px.scatter_map(
+        map_latest,
+        lat="lat",
+        lon="lon",
+        color="status",
+        hover_name="shipment_id",
+        hover_data={
+            "po_id": True,
+            "location": True,
+            "status": True,
+            "delay_reason": True,
+            "lat": False,
+            "lon": False
+        },
+        zoom=3.4,
+        height=390,
+        color_discrete_map={
+            "DISPATCHED": "#377dff",
+            "IN_TRANSIT": "#16b8a6",
+            "DELAYED": "#e15c69",
+            "DELIVERED": "#8795a8"
+        }
+    )
+
+    fig.update_layout(
+        map_style="carto-positron",
+        margin=dict(l=0, r=0, t=8, b=0),
+        paper_bgcolor="rgba(0,0,0,0)",
+        legend=dict(orientation="h", y=1.02, x=0)
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.caption(
+        "Map pins are displayed only for recognized city names "
+        "in event locations. Other locations remain available in the event table."
+    )
+else:
+    st.info(
+        "No event locations matched the supported city list, "
+        "so the map is hidden rather than showing guessed coordinates."
+    )
+
         section("Latest Kafka shipment events")
         status_options = ["All"] + sorted(df["status"].dropna().astype(str).unique().tolist())
         chosen = st.selectbox("Filter event status", status_options, key="live_status")
