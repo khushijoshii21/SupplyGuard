@@ -28,57 +28,92 @@ st.markdown(
       --navy-2: #17263b;
       --ink: #182536;
       --muted: #718096;
-      --canvas: #eef2f7;
+      --canvas: #f1f4f8;
       --panel: #ffffff;
-      --line: #e4eaf1;
+      --line: #e3eaf2;
       --blue: #377dff;
       --teal: #16b8a6;
+      --shadow: 0 7px 22px rgba(22, 40, 66, .055);
     }
+
     html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
-    .stApp { background: var(--canvas); color: var(--ink); }
-    [data-testid="stHeader"] { background: rgba(238,242,247,.92); }
+    .stApp {
+      background: radial-gradient(ellipse at 88% 0%, rgba(55,125,255,.055), transparent 34%),
+                  linear-gradient(180deg, #f5f7fa 0%, var(--canvas) 100%);
+      color: var(--ink);
+    }
+    [data-testid="stHeader"] { background: rgba(241,244,248,.92); }
     [data-testid="stSidebar"] {
       background: linear-gradient(180deg, #101b2d 0%, #17263b 100%);
-      border-right: 1px solid rgba(255,255,255,.07);
+      border-right: 1px solid rgba(255,255,255,.08);
     }
     [data-testid="stSidebar"] * { color: #e8eef7 !important; }
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #aebdd0 !important; }
-    [data-testid="stSidebar"] .stRadio label { padding: 7px 10px; border-radius: 9px; }
-    [data-testid="stSidebar"] .stRadio label:hover { background: rgba(255,255,255,.08); }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: #9fb0c5 !important; }
+    [data-testid="stSidebar"] div[role="radiogroup"] { gap: 3px; }
+    [data-testid="stSidebar"] div[role="radiogroup"] label {
+      padding: 8px 10px; border-radius: 9px; transition: background .15s ease;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover { background: rgba(255,255,255,.08); }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+      background: rgba(55,125,255,.19); border-left: 3px solid #58a0ff;
+    }
     .sg-brand { font-size: 23px; font-weight: 800; letter-spacing: -.6px; color: #fff; }
-    .sg-tag { color: #9fb1c8; font-size: 11px; letter-spacing: 1.7px; text-transform: uppercase; margin-top: -3px; }
-    .sg-page-title { font-size: 28px; line-height: 1.15; font-weight: 800; color: #17263b; margin: 2px 0 3px 0; }
-    .sg-subtitle { color: #718096; font-size: 13px; margin-bottom: 18px; }
-    .sg-eyebrow { color: #377dff; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .sg-tag { color: #9fb1c8; font-size: 10px; letter-spacing: 1.55px; text-transform: uppercase; margin-top: -3px; }
+    .sg-page-head {
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+      background:linear-gradient(110deg, #ffffff 0%, #f8fbff 100%);
+      border:1px solid var(--line); border-radius:16px; padding:18px 21px;
+      margin:2px 0 19px 0; box-shadow:var(--shadow);
+    }
+    .sg-page-title { font-size:27px; line-height:1.15; font-weight:800; color:#17263b; margin:3px 0 4px 0; letter-spacing:-.65px; }
+    .sg-subtitle { color:#718096; font-size:13px; margin:0; line-height:1.55; }
+    .sg-eyebrow { color:#377dff; font-size:10px; font-weight:800; letter-spacing:1.55px; text-transform:uppercase; }
+    .sg-head-meta {
+      flex:0 0 auto; display:flex; align-items:center; gap:8px; color:#5c6d82;
+      background:#eef4ff; border:1px solid #dce8fb; border-radius:30px;
+      padding:8px 11px; font-size:9px; font-weight:800; letter-spacing:.8px;
+    }
+    .sg-head-dot { width:7px; height:7px; border-radius:50%; background:#16b8a6; display:inline-block; box-shadow:0 0 0 3px rgba(22,184,166,.12); }
     .sg-card {
-      background: #fff; border: 1px solid #e4eaf1; border-radius: 15px;
-      padding: 17px 18px; box-shadow: 0 5px 18px rgba(25,42,70,.045);
-      min-height: 112px;
+      background:#fff; border:1px solid #e3eaf2; border-radius:14px;
+      padding:17px 18px; box-shadow:var(--shadow); min-height:112px;
+      transition:transform .15s ease, box-shadow .15s ease;
     }
-    .sg-kpi-label { color: #718096; font-size: 12px; font-weight: 600; margin-bottom: 9px; }
-    .sg-kpi-value { color: #17263b; font-size: 25px; font-weight: 800; letter-spacing: -.7px; }
-    .sg-kpi-note { color: #8a98a9; font-size: 10px; margin-top: 5px; }
-    .sg-section {
-      color: #17263b; font-size: 16px; font-weight: 800; margin: 4px 0 10px 0;
-    }
-    .sg-panel {
-      background: #fff; border: 1px solid #e4eaf1; border-radius: 15px;
-      padding: 15px 17px; box-shadow: 0 5px 18px rgba(25,42,70,.035);
-    }
-    .sg-pill {
-      display:inline-block; padding:4px 9px; border-radius:20px; font-size:10px;
-      font-weight:700; background:#eaf2ff; color:#2866d8;
-    }
+    .sg-card:hover { transform:translateY(-1px); box-shadow:0 10px 25px rgba(22,40,66,.08); }
+    .sg-kpi-label { color:#718096; font-size:11px; font-weight:700; letter-spacing:.45px; margin-bottom:9px; }
+    .sg-kpi-value { color:#17263b; font-size:25px; font-weight:800; letter-spacing:-.7px; line-height:1.2; overflow-wrap:anywhere; }
+    .sg-kpi-note { color:#8a98a9; font-size:10px; margin-top:6px; line-height:1.35; }
+    .sg-section { color:#17263b; font-size:15px; font-weight:800; letter-spacing:-.15px; margin:5px 0 10px 0; }
+    .sg-pill { display:inline-block; padding:5px 10px; border-radius:20px; font-size:10px; font-weight:700; background:#eaf2ff; color:#2866d8; border:1px solid #dce8fb; }
     div[data-testid="stMetric"] {
-      background:#fff; border:1px solid #e4eaf1; border-radius:14px;
-      padding:14px 16px; box-shadow:0 5px 18px rgba(25,42,70,.04);
+      background:#fff; border:1px solid #e3eaf2; border-radius:14px;
+      padding:14px 16px; box-shadow:var(--shadow);
     }
     div[data-testid="stMetricLabel"] { color:#718096; font-weight:600; }
     div[data-testid="stMetricValue"] { color:#17263b; font-weight:800; }
-    .block-container { padding-top: 1.4rem; padding-bottom: 2rem; max-width: 1600px; }
-    div[data-testid="stDataFrame"] { border:1px solid #e4eaf1; border-radius:12px; overflow:hidden; }
+    .block-container { padding-top:1.25rem; padding-bottom:2rem; max-width:1680px; }
+    div[data-testid="stPlotlyChart"] {
+      background:#fff; border:1px solid #e5ebf2; border-radius:14px;
+      padding:5px 5px 1px 5px; box-shadow:0 4px 15px rgba(22,40,66,.035);
+    }
+    div[data-testid="stDataFrame"] { border:1px solid #e3eaf2; border-radius:12px; overflow:hidden; background:#fff; }
+    div[data-testid="stVerticalBlockBorderWrapper"] { border-radius:14px; border-color:#e3eaf2; }
+    [data-testid="stTextInput"] input, [data-testid="stSelectbox"] div[data-baseweb="select"],
+    [data-testid="stMultiSelect"] div[data-baseweb="select"] { border-radius:9px; }
     .stButton button, .stDownloadButton button {
       border-radius:9px; border:1px solid #d9e3ef; font-weight:700;
+      transition:all .15s ease;
+    }
+    .stButton button:hover, .stDownloadButton button:hover {
+      border-color:#377dff; color:#2866d8; box-shadow:0 4px 12px rgba(55,125,255,.12);
+    }
+    [data-testid="stCaptionContainer"] { color:#7b899a; }
+    @media (max-width: 760px) {
+      .sg-page-head { align-items:flex-start; flex-direction:column; padding:15px; }
+      .sg-page-title { font-size:23px; }
+      .sg-card { min-height:100px; padding:14px; }
+      .sg-kpi-value { font-size:22px; }
     }
     </style>
     """,
@@ -147,10 +182,14 @@ def pct(value):
         return "—"
 
 def page_heading(title, subtitle, eyebrow="SUPPLY CHAIN INTELLIGENCE"):
+    """Render a consistent page header across all seven dashboard sections."""
     st.markdown(
-        f'<div class="sg-eyebrow">{eyebrow}</div>'
+        f'<div class="sg-page-head">'
+        f'<div><div class="sg-eyebrow">{eyebrow}</div>'
         f'<div class="sg-page-title">{title}</div>'
-        f'<div class="sg-subtitle">{subtitle}</div>',
+        f'<div class="sg-subtitle">{subtitle}</div></div>'
+        f'<div class="sg-head-meta"><span class="sg-head-dot"></span>SUPPLYGUARD ANALYTICS</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
@@ -180,16 +219,18 @@ def section(title, right_note=None):
         st.markdown(f'<div class="sg-section">{title}</div>', unsafe_allow_html=True)
 
 def chart_layout(fig, height=310):
+    """Apply one readable visual system to every Plotly chart."""
     fig.update_layout(
         height=height,
-        margin=dict(l=12, r=12, t=35, b=12),
+        margin=dict(l=14, r=14, t=42, b=16),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="DM Sans, sans-serif", color="#526174", size=11),
-        title=dict(font=dict(size=14, color="#17263b"), x=0.02, xanchor="left"),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(size=10)),
-        xaxis=dict(showgrid=False, zeroline=False, linecolor="#e7edf4"),
-        yaxis=dict(showgrid=True, gridcolor="#edf1f6", zeroline=False),
+        title=dict(font=dict(size=14, color="#17263b", family="DM Sans, sans-serif"), x=0.025, xanchor="left"),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(size=10, color="#526174")),
+        hoverlabel=dict(bgcolor="#17263b", bordercolor="#17263b", font=dict(color="#ffffff", family="DM Sans, sans-serif", size=11)),
+        xaxis=dict(showgrid=False, zeroline=False, linecolor="#e7edf4", tickfont=dict(color="#64748b", size=10), title_font=dict(color="#64748b", size=10)),
+        yaxis=dict(showgrid=True, gridcolor="#edf1f6", zeroline=False, tickfont=dict(color="#64748b", size=10), title_font=dict(color="#64748b", size=10)),
     )
     return fig
 
