@@ -102,18 +102,20 @@ def get_connection():
         access_token=token,
     )
 
-@st.cache_resource
-def connection():
-    return get_connection()
-
 @st.cache_data(ttl=45, show_spinner=False)
 def run_query(query: str) -> pd.DataFrame:
-    conn = connection()
-    with conn.cursor() as cur:
-        cur.execute(query)
-        rows = cur.fetchall()
-        cols = [c[0] for c in cur.description] if cur.description else []
-    return pd.DataFrame(rows, columns=cols)
+    conn = get_connection()
+
+    try:
+        with conn.cursor() as cur:
+            cur.execute(query)
+            rows = cur.fetchall()
+            cols = [c[0] for c in cur.description] if cur.description else []
+
+        return pd.DataFrame(rows, columns=cols)
+
+    finally:
+        conn.close()
 
 def safe_query(query: str, label: str = "data") -> pd.DataFrame:
     try:
